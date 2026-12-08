@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4 Keajaiban Desember</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#170c14;--plum:#3b1f31;--rose:#d9a3a8;--gold:#e3c88e;--ink:#f6e9e6;--mute:#b9a2a6}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(ellipse at 50% 20%,var(--plum),var(--wine) 70%);color:var(--ink);font-family:"Jost",system-ui,sans-serif;overflow-x:hidden}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 22px;text-align:center;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity 1s,filter 1s,transform 1s;z-index:1;filter:blur(8px);transform:scale(1.04)}
+.screen.on{opacity:1;pointer-events:auto;filter:none;transform:none}
+.hidden{display:none!important}
+.screen.on>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.screen.on>*:nth-child(2){animation-delay:.15s}.screen.on>*:nth-child(3){animation-delay:.3s}
+.screen.on>*:nth-child(4){animation-delay:.45s}.screen.on>*:nth-child(5){animation-delay:.6s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+h1{font:500 clamp(2.4rem,9vw,4rem)/1.1 "Playfair Display",serif;margin:0}
+h1 i{background:linear-gradient(90deg,var(--rose),var(--gold),var(--rose));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+p{margin:0}
+.mute{color:var(--mute);font-size:.95rem}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+/* loading */
+.loadtxt{font:italic 1.15rem "Playfair Display",serif;color:var(--mute);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+
+/* pin */
+#pin h1{font-size:clamp(1.8rem,6vw,2.4rem);margin-bottom:8px}
+.dots{display:flex;gap:16px;margin:26px 0}
+.dots span{width:12px;height:12px;border:1px solid var(--rose);border-radius:50%;transition:.2s}
+.dots span.f{background:var(--gold);border-color:var(--gold);box-shadow:0 0 12px #e3c88e88;animation:pop .3s}
+@keyframes pop{50%{transform:scale(1.7)}}
+.pad{display:grid;grid-template-columns:repeat(3,64px);gap:12px}
+.cd{display:flex;gap:18px;margin:26px 0 8px}
+.cd div{min-width:62px}
+.cd b{display:block;font:500 2.3rem "Playfair Display",serif;color:var(--gold)}
+.cd small{color:var(--mute);font-size:.75rem}
+#lock{justify-content:flex-start;padding-top:max(34px,6vh)}
+#lock.on>#skyc{animation:none}
+#skyc{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.wonders{width:min(420px,94vw)}
+.wtitle{font:italic 500 1.35rem "Playfair Display",serif;color:var(--gold);margin:0 0 14px}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wc{background:#ffffff0c;border:1px solid #ffffff1c;border-radius:12px;padding:10px 8px;backdrop-filter:blur(2px)}
+.wc .n{font-size:.72rem;color:var(--mute);line-height:1.25;min-height:2em}
+.wc .t{font:500 1.1rem "Playfair Display",serif;color:var(--ink);margin-top:4px;font-variant-numeric:tabular-nums}
+.wc .u{font-size:.6rem;color:var(--mute);margin-top:2px;min-height:1em}
+.wc.gone{animation:wcout .8s ease forwards}
+@keyframes wcout{to{opacity:0;transform:scale(.92)}}
+#lock .cd{margin-top:auto;margin-bottom:max(30px,9vh)}
+.ld{display:flex;gap:10px;margin-top:22px}
+.ld i{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:hop 1.2s ease-in-out infinite}
+.ld i:nth-child(2){animation-delay:.15s}.ld i:nth-child(3){animation-delay:.3s}
+@keyframes hop{0%,100%{transform:translateY(0);opacity:.35}50%{transform:translateY(-10px);opacity:1}}
+</style>
+</head>
+<body>
+
+<!-- ========== EDIT DI SINI ========== -->
+<script>
+const CONFIG = {
+  tanggalBuka: "2099-12-31 12:00", // saat hitung mundur ini habis, halaman otomatis pindah ke halaman isi. Format TAHUN-BULAN-TANGGAL JAM:MENIT (jam WIB)
+  lanjutKe: "isi.html",            // alamat halaman isi (web ulang tahun yang lengkap). Kosongkan "" kalau cuma mau menampilkan "Sudah waktunya"
+  judulKeajaiban: "4 Keajaiban Desember",
+  keajaiban: [                     // waktu dalam jam WIB; kartu hilang dan visual muncul di langit begitu waktunya lewat (visualnya tetap ada)
+    {nama:"Hujan meteor Geminid", waktu:"2026-12-14 02:00", visual:"meteor"},
+    {nama:"Solstis Desember", waktu:"2026-12-22 03:49", visual:"solstis"},
+    {nama:"Supermoon", waktu:"2026-12-24 08:28", visual:"bulan"},
+    {nama:"Bulan, Jupiter dan Mars", waktu:"2026-12-27 23:26", visual:"konjungsi"}
+  ]
+};
+</script>
+<!-- ================================== -->
+
+<section id="lock" class="screen">
+  <canvas id="skyc"></canvas>
+  <div class="wonders" id="wonders"><p class="wtitle" id="wTitle"></p><div class="wgrid" id="wGrid"></div></div>
+  <p class="mute" id="lockSub" style="max-width:30ch"></p>
+  <div class="cd"><div><b id="cdD">0</b><small>hari</small></div><div><b id="cdH">00</b><small>jam</small></div><div><b id="cdM">00</b><small>menit</small></div><div><b id="cdS">00</b><small>detik</small></div></div>
+</section>
+
+<section id="load" class="screen"><p class="loadtxt" id="loadTxt">Menyiapkan sesuatu yang spesial…</p><div class="ld"><i></i><i></i><i></i></div></section>
+
+<script>
+const $=id=>document.getElementById(id),C=CONFIG;
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));$(id).classList.add("on");document.body.dataset.s=id}
+// hitung mundur habis: pindah ke halaman isi
+function goNext(){
+  show("load");
+  if(C.lanjutKe)setTimeout(()=>{location.href=C.lanjutKe},2400);
+  else{$("loadTxt").textContent="Sudah waktunya ✦";document.querySelector(".ld").style.display="none"}
+}
+const BLN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+function parseOpen(str){
+  const m=/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/.exec(String(str).trim());
+  if(!m)return {bad:"Format harus TAHUN-BULAN-TANGGAL JAM:MENIT, contoh 2026-12-31 00:00."};
+  const [y,mo,d,h=0,mi=0]=m.slice(1).map(Number);
+  if(mo<1||mo>12)return {bad:"Bulan harus 1 sampai 12."};
+  const dim=new Date(Date.UTC(y,mo,0)).getUTCDate();   // jumlah hari di bulan itu
+  if(d<1||d>dim)return {bad:BLN[mo-1]+" "+y+" hanya punya "+dim+" hari, jadi tanggal "+d+" tidak ada."};
+  return {ms:Date.UTC(y,mo-1,d,h,mi)-7*36e5,label:String(d).padStart(2,"0")+"/"+String(mo).padStart(2,"0")+"/"+y+(h||mi?" "+String(h).padStart(2,"0")+"."+String(mi).padStart(2,"0"):"")};
+}
+// ?tanggal=2026-12-24 09:00 di akhir alamat = coba tampilan seolah-olah sekarang tanggal itu (jam WIB)
+const simQ=new URLSearchParams(location.search).get("tanggal"),simP=simQ?parseOpen(simQ):null;
+const simOff=simP&&simP.ms?simP.ms-Date.now():0,nowMs=()=>Date.now()+simOff;
+const OP=C.tanggalBuka?parseOpen(C.tanggalBuka):null, OPEN=OP&&OP.ms?OP.ms:0;
+const WE=(C.keajaiban||[]).map(e=>({...e,P:parseOpen(e.waktu)})).filter(e=>e.P&&e.P.ms);
+$("wTitle").textContent=C.judulKeajaiban||"4 Keajaiban Desember";
+WE.forEach(e=>{const d=document.createElement("div");d.className="wc";d.innerHTML='<div class="n"></div><div class="t"></div><div class="u"></div>';d.firstChild.textContent=e.nama;$("wGrid").appendChild(d);e.el=d});
+if(!WE.length)$("wonders").style.display="none";
+
+// langit di layar depan: bintang jatuh, cahaya solstis, supermoon, dan busur Bulan-Jupiter-Mars muncul begitu waktunya lewat
+const Sky=(()=>{
+  const cv=$("skyc"),x=cv.getContext("2d");
+  let W,H,M,running=false,last=0,meteors=[],nextM=0;
+  const resize=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);M=Math.min(W,H)};
+  addEventListener("resize",resize);resize();
+  let sd=3;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+  const stars=Array.from({length:140},()=>({x:rn(),y:rn()*.85,r:.5+rn()*1.2,a:.15+rn()*.45,p:rn()*6}));
+  const vis=k=>{const e=WE.find(q=>q.visual===k);return e?cl((nowMs()-e.P.ms)/4000):0};
+  const glow=(px,py,r,c,a)=>{const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,"rgba("+c+","+a+")");g.addColorStop(1,"rgba("+c+",0)");x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,6.283);x.fill()};
+  function frame(now){
+    if(document.body.dataset.s!=="lock"){running=false;return}
+    requestAnimationFrame(frame);
+    const t=now/1000,dt=Math.min(.1,(now-last)/1000);last=now;
+    const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#05040a");bg.addColorStop(1,"#1b1030");x.fillStyle=bg;x.fillRect(0,0,W,H);
+    stars.forEach(s=>{x.fillStyle="rgba(255,244,225,"+s.a*(.75+.25*Math.sin(t*.8+s.p))+")";x.fillRect(s.x*W,s.y*H,s.r,s.r)});
+    const so=vis("solstis");                                           // cahaya emas hangat di cakrawala
+    if(so>0){const g=x.createLinearGradient(0,H*.5,0,H);g.addColorStop(0,"rgba(255,150,70,0)");g.addColorStop(1,"rgba(255,150,70,"+.34*so+")");x.fillStyle=g;x.fillRect(0,H*.5,W,H*.5);glow(W/2,H*1.02,M*.7,"255,190,110",.4*so)}
+    x.fillStyle="#020104";x.beginPath();x.moveTo(0,H);                  // siluet bukit
+    for(let px=0;px<=W;px+=8)x.lineTo(px,H-(.05*H+.022*H*Math.sin(px*.011+1)+.012*H*Math.sin(px*.027)));
+    x.lineTo(W,H);x.closePath();x.fill();
+    const mo=vis("bulan");                                             // supermoon
+    if(mo>0){const cx=W*.74,cy=H*.5,R=.13*M;glow(cx,cy,R*3.2,"255,235,190",.32*mo);
+      const mg=x.createRadialGradient(cx-R*.3,cy-R*.3,R*.1,cx,cy,R);mg.addColorStop(0,"rgba(255,248,226,"+mo+")");mg.addColorStop(1,"rgba(232,214,170,"+mo+")");
+      x.fillStyle=mg;x.beginPath();x.arc(cx,cy,R,0,6.283);x.fill();
+      x.fillStyle="rgba(160,140,100,"+.12*mo+")";[[.3,-.2,.18],[-.35,.1,.22],[.1,.4,.14],[-.1,-.45,.12]].forEach(([a,b,r])=>{x.beginPath();x.arc(cx+a*R,cy+b*R,r*R,0,6.283);x.fill()})}
+    const cj=vis("konjungsi");                                         // Bulan, Jupiter, Regulus, Mars
+    if(cj>0){x.setLineDash([4,6]);x.strokeStyle="rgba(255,240,210,"+.2*cj+")";x.lineWidth=1;x.beginPath();x.moveTo(W*.1,H*.545);x.quadraticCurveTo(W*.24,H*.40,W*.38,H*.48);x.stroke();x.setLineDash([]);
+      [[.10,.545,.032*M,"255,246,222",1],[.20,.47,.013*M,"240,222,186",1],[.29,.452,.007*M,"200,220,255",.9],[.38,.48,.011*M,"255,140,100",1]].forEach(([fx,fy,r,c])=>{
+        glow(W*fx,H*fy,r*4,c,.35*cj);x.fillStyle="rgba("+c+","+cj+")";x.beginPath();x.arc(W*fx,H*fy,r,0,6.283);x.fill()})}
+    const me=vis("meteor");                                            // bintang jatuh
+    if(me>0){
+      if(t>=nextM){const sp=500+rn()*350,ang=.45+rn()*.35;meteors.push({x:rn()*W*.9,y:rn()*H*.35,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,l:0});nextM=t+1.4+rn()*3}
+      meteors=meteors.filter(m=>m.l<1);
+      meteors.forEach(m=>{m.l+=dt/.9;m.x+=m.vx*dt;m.y+=m.vy*dt;const a=Math.sin(Math.min(1,m.l)*Math.PI)*me,tx=m.x-m.vx*.16,ty=m.y-m.vy*.16,g=x.createLinearGradient(tx,ty,m.x,m.y);
+        g.addColorStop(0,"rgba(255,255,255,0)");g.addColorStop(1,"rgba(255,250,235,"+a+")");x.strokeStyle=g;x.lineWidth=2;x.beginPath();x.moveTo(tx,ty);x.lineTo(m.x,m.y);x.stroke();
+        x.fillStyle="rgba(255,255,255,"+a+")";x.beginPath();x.arc(m.x,m.y,1.6,0,6.283);x.fill()});
+    }
+  }
+  return{start(){if(running)return;running=true;last=performance.now();resize();requestAnimationFrame(frame)}};
+})();
+
+let lockT,firstTick=true;
+const goPin=()=>goNext();
+const tick=()=>{
+  const now=nowMs(),ms=OPEN-now,z=n=>String(n).padStart(2,"0"),first=firstTick;firstTick=false;
+  if(ms<=0){clearInterval(lockT);goPin();return}
+  const t=Math.floor(ms/1000);
+  $("cdD").textContent=Math.floor(t/86400);$("cdH").textContent=z(Math.floor(t%86400/3600));
+  $("cdM").textContent=z(Math.floor(t%3600/60));$("cdS").textContent=z(t%60);
+  WE.forEach(e=>{
+    const r=e.P.ms-now,tt=e.el.querySelector(".t"),uu=e.el.querySelector(".u");
+    if(r<=0){                                    // waktunya lewat: kartu menghilang (visual di langit tetap ada)
+      if(!e.gone){e.gone=true;
+        if(first)e.el.style.display="none";
+        else{e.el.classList.add("gone");setTimeout(()=>{e.el.style.display="none";if(WE.every(q=>q.gone&&q.el.style.display==="none"))$("wonders").style.display="none"},800)}}
+    }
+    else{const q=Math.floor(r/1000),d=Math.floor(q/86400),h=Math.floor(q%86400/3600),m=Math.floor(q%3600/60),sc=q%60;
+      tt.textContent=d>0?d+" : "+z(h)+" : "+z(m):z(h)+" : "+z(m)+" : "+z(sc);uu.textContent=d>0?"hari · jam · menit":"jam · menit · detik"}
+  });
+  if(WE.length&&WE.every(q=>q.gone&&q.el.style.display==="none"))$("wonders").style.display="none";
+};
+if(location.hash==="#buka"||!OP){goNext()}
+else if(OP.bad){ // tanggal di CONFIG salah: tampilkan pesannya supaya kamu langsung sadar
+  document.querySelector(".cd").style.display="none";$("wonders").style.display="none";
+  $("lockSub").textContent="Tanggal di CONFIG tidak valid. "+OP.bad;show("lock");
+}else if(nowMs()<OPEN){
+  show("lock");Sky.start();tick();lockT=setInterval(tick,1000);
+}else{goNext()}
+</script>
+</body>
+</html>
